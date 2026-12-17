@@ -69,6 +69,14 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+### 6. Configure Git Notebook Filter (Multi-Machine Setup)
+To prevent Jupyter execution counts, cell outputs, and Python-version metadata from polluting `git diff` across different machines, register the `nbstripout` Git clean filter once per clone:
+
+```bash
+nbstripout --install --attributes .gitattributes
+git config filter.nbstripout.clean "\"$(which python)\" -m nbstripout --extra-keys=\"metadata.kernelspec.display_name metadata.language_info.version metadata.language_info.codemirror_mode\""
+```
+
 ---
 
 ## Troubleshooting
