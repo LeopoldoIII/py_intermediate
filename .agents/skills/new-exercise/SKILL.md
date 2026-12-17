@@ -24,6 +24,10 @@ Always adhere to the repository standards:
    - **Pistas y Solución**: Collapsible `<details><summary>💡 Hint</summary>` and `<details><summary>🔍 Solution</summary>`.
 3. **Type Hints**: Include modern type annotations on function parameters and return types.
 4. **Auto-validation**: Provide at least 3 distinct test assertions, including at least one edge case (e.g., empty collection, zero, negative number).
+5. **Notebook Serialization & Git Hygiene**:
+   - Format every cell's `source` as a line-by-line list (`text.splitlines(keepends=True)`), never as a single-element string.
+   - Keep `outputs: []` and `execution_count: null` on all code cells.
+   - Strip Python-version metadata (`metadata.language_info.version`, `metadata.language_info.codemirror_mode`), keep canonical `metadata.kernelspec` (`display_name: "Python 3"`), and save with `indent=1, ensure_ascii=False` + trailing newline (or run `.venv/bin/python -m nbstripout` on the `.ipynb`).
 
 ---
 

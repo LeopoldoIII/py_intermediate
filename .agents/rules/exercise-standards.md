@@ -27,3 +27,11 @@ Provide a clear, self-contained, and runnable demonstration showing the idiomati
 
 - **No Raw Code Dumps**: Notebooks must NEVER contain raw, uncaptioned code cells without Markdown context, type hints, or test cases.
 - **Edge Cases in Tests**: Automated asserts must cover standard inputs and at least one boundary/edge case (e.g., empty collection `[]`, `0`, or negative value).
+
+## 3. Notebook Serialization & Git Hygiene
+
+All `.ipynb` files must be saved in canonical Jupyter/nbstripout format so diffs stay clean across machines and Python versions:
+- **Line-by-Line `source` Arrays**: Store each cell's `source` as a list of individual lines (`text.splitlines(keepends=True)`), never as a single-element string.
+- **Clean Execution State**: Always commit notebooks with `outputs: []` and `execution_count: null`.
+- **Environment-Agnostic Metadata**: Strip `metadata.language_info.version` and `metadata.language_info.codemirror_mode`, and keep canonical `metadata.kernelspec` (`display_name: "Python 3"`, `language: "python"`, `name: "python3"`).
+- **JSON Formatting**: Use `json.dump(..., indent=1, ensure_ascii=False)` with a trailing newline, or pass the file through `.venv/bin/python -m nbstripout`.

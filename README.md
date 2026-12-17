@@ -74,7 +74,7 @@ To prevent Jupyter execution counts, cell outputs, and Python-version metadata f
 
 ```bash
 nbstripout --install --attributes .gitattributes
-git config filter.nbstripout.clean "\"$(which python)\" -m nbstripout --extra-keys=\"metadata.kernelspec.display_name metadata.language_info.version metadata.language_info.codemirror_mode\""
+git config filter.nbstripout.clean "\"$(which python)\" -m nbstripout --extra-keys=\"metadata.language_info.version metadata.language_info.codemirror_mode\""
 ```
 
 ---

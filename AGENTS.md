@@ -85,3 +85,4 @@ Provide a clear, self-contained, and runnable demonstration showing the idiomati
   - Functions & variables: `snake_case`.
   - Classes: `PascalCase`.
 - **Type Annotations**: Always include modern type hints (`def func(items: list[str]) -> dict[str, int]:`).
+- **Notebook Serialization**: Store `.ipynb` cells with line-by-line `source` arrays (`splitlines(keepends=True)`), `outputs: []`, `execution_count: null`, and without machine-specific kernel/Python-version metadata (`nbstripout`).
